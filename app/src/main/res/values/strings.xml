@@ -228,4 +228,5 @@
     <string name="share_prepare_failed">Could not prepare the chat. Please retry.</string>
     <string name="share_continue_without_failed">Continue without failed files</string>
     <string name="share_confirm">Copy selected</string>
+    <string name="chat_source_nunsori">Nunsori</string>
 </resources>

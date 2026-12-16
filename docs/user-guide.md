@@ -8,7 +8,7 @@ Three steps: what the app does; the companion apps (OndolSaem, needed, for the A
 
 The start screen lists your chats (pinned first). **New chat** starts one; tap a chat to open it; its ⋮ menu pins, renames or deletes it. In a chat:
 
-- Type a question and send. With Nunsori connected, the assistant can search your indexed files, read them, and propose moving or deleting them. Previews of the files an answer is about appear under it; tap one to open it through Nunsori.
+- Type a question and send. With Nunsori connected, the assistant can search your indexed files, read them, and propose moving or deleting them. File source cards appear below the answer with a Nunsori label, preview and file name. Tap a card to open the file through Nunsori.
 - **Tools** (the slider button next to the message box) switches tools for this chat: Search files, Read files, Search notes (Jogakbo), Schedule, Calendar & contacts, Move & delete files, and *Auto search* (adds search results to every question, for models that call tools poorly).
 - **Attach** adds a photo or a local document or audio file. A vision model is required to view image contents.
 - **Cards**: calendar events, contacts, file moves and deletions are proposals. Nothing happens until you press the button on the card. Moves and deletions are done by Nunsori (it needs "All files access").

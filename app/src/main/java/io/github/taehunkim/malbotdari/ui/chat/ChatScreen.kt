@@ -154,7 +154,7 @@ fun ChatScreen(sessionId: Long, onOpenSettings: () -> Unit) {
             else -> {}
         }
 
-        LazyColumn(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp), state = listState, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LazyColumn(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp), state = listState, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (messages.isEmpty() && run == null) item { Text(stringResource(R.string.chat_hint), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 16.dp)) }
             items(messages, key = { it.msgId }) { m -> MessageRow(sessionId, m, names, vm, previews[m.msgId].orEmpty(), onOpenItem = { io.github.taehunkim.malbotdari.ui.common.openItem(ctx, it) }) }
             run?.let { r ->
@@ -256,6 +256,7 @@ fun ChatScreen(sessionId: Long, onOpenSettings: () -> Unit) {
             }
             OutlinedTextField(
                 vm.draft, { vm.draft = it }, Modifier.weight(1f).testTag("chat_input"), maxLines = 4,
+                shape = RoundedCornerShape(24.dp),
                 placeholder = { Text(stringResource(R.string.chat_input_hint)) },
             )
             if (busy) {
@@ -298,9 +299,9 @@ private fun Bubble(text: String, mine: Boolean, actions: Boolean = true) {
     val copied = stringResource(R.string.chat_copied)
     Column(Modifier.fillMaxWidth(), horizontalAlignment = if (mine) Alignment.End else Alignment.Start) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
-            color = if (mine) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
-        ) { androidx.compose.foundation.text.selection.SelectionContainer { io.github.taehunkim.malbotdari.ui.common.Markdown(text, Modifier.padding(12.dp)) } }
+            shape = if (mine) RoundedCornerShape(20.dp, 20.dp, 4.dp, 20.dp) else RoundedCornerShape(20.dp, 20.dp, 20.dp, 4.dp),
+            color = if (mine) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
+        ) { androidx.compose.foundation.text.selection.SelectionContainer { io.github.taehunkim.malbotdari.ui.common.Markdown(text, Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) } }
         if (actions && text.isNotBlank()) {
             // The Markdown source is copied/shared as is: the same syntax the model wrote.
             Row {
@@ -345,13 +346,28 @@ private fun hitsOf(m: ChatMessageEntity): List<PreviewHit> = runCatching {
 @Composable
 private fun PreviewStrip(hits: List<PreviewHit>, onOpen: (Long) -> Unit) {
     if (hits.isEmpty()) return
-    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        hits.forEach { h ->
-            Column(
-                Modifier.width(88.dp).clip(RoundedCornerShape(12.dp)).clickable(onClickLabel = stringResource(R.string.chat_preview, h.name)) { onOpen(h.itemId) },
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        hits.forEach { hit ->
+            Surface(
+                modifier = Modifier.fillMaxWidth().clickable(
+                    onClickLabel = stringResource(R.string.chat_preview, hit.name),
+                ) { onOpen(hit.itemId) },
+                shape = MaterialTheme.shapes.medium,
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
             ) {
-                io.github.taehunkim.malbotdari.ui.common.RemoteThumb(h.itemId, h.kind, Modifier.size(88.dp).clip(RoundedCornerShape(12.dp)))
-                Text(h.name, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                Row(
+                    modifier = Modifier.padding(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    io.github.taehunkim.malbotdari.ui.common.RemoteThumb(
+                        hit.itemId, hit.kind, Modifier.size(48.dp).clip(MaterialTheme.shapes.small),
+                    )
+                    Column {
+                        Text(stringResource(R.string.chat_source_nunsori), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                        Text(hit.name, style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
             }
         }
     }
